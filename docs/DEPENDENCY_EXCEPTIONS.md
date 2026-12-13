@@ -9,6 +9,11 @@ run catches a lapse when nothing was pushed.
 
 | Ecosystem | Package | Version | Published | Advisory | Recorded | Expires |
 |---|---|---|---|---|---|---|
+| crates | serde_json | 1.0.157 | 2026-12-07 | RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659 | 2026-12-14 | 2027-03-31 |
+
+serde_json 1.0.154 had three advisories (2026-12-06); 1.0.157 fixes all three and
+passes the 14-day rule on 2026-12-21. serde 1.0.229 was yanked, so serde is back on
+1.0.228 (1.0.230 is too new); serde_derive 1.0.228 uses syn 2.0.119 alongside syn 3.
 
 `Ecosystem` is `npm`, `crates` or `rust-toolchain`. Adding an ecosystem means adding a
 reader to `scripts/check-deps.mjs`.
