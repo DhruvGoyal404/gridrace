@@ -45,9 +45,9 @@ visual contract; `scripts/contrast.mjs` checks its colours), `.impeccable/surfac
 - **Exact pins.** Crates as `=x.y.z`, npm without `^` or `~`. Lockfiles committed.
   `--locked` / `npm ci` in CI. A too-new transitive crate is held back with
   `cargo update -p <crate> --precise <version>` (fuzz/: `cc` at 1.10.0; root: `itoa` 1.0.18,
-  `syn` 3.0.9). npm `overrides` (web/ and deploy/ force fixed minimatch and glob releases
-  for two advisories) are recorded in docs/DEPENDENCY_EXCEPTIONS.md, "Overrides", and
-  expire 2026-12-31; check-deps fails on an unrecorded, mismatched or expired one.
+  `syn` 3.0.9). npm `overrides` (web/ forces fixed minimatch and cross-spawn releases, deploy/
+  fixed minimatch, glob and ws) are recorded in docs/DEPENDENCY_EXCEPTIONS.md,
+  "Overrides", and expire 2027-03-31; check-deps fails on an unrecorded, mismatched or expired one.
 - **Clean audits.** `cargo deny check` (advisories, licences, sources) and `npm audit`.
 - **Security exception:** a fix for a published advisory may be younger than 14 days.
   Record it in docs/DEPENDENCY_EXCEPTIONS.md with the advisory, the date and an expiry.
@@ -125,8 +125,8 @@ promises no tracking).
   runs per preset against the live site, median and range in the job summary. Targets:
   SEO, Accessibility, Best Practices 100; Performance >= 95 on the landing page. Local
   mobile runs on the dev laptop swing widely with its load; trust the CI median.
-- deploy/'s glob and minimatch overrides keep Lighthouse's error reporter off two
-  advisories; they hold only while the Lighthouse job keeps passing (see the overrides
+- deploy/'s glob, minimatch and ws overrides keep Lighthouse's error reporter and
+  wrangler off known advisories; they hold only while the Lighthouse job keeps passing (see the overrides
   table for their expiry).
 
 ## Environment
